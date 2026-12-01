@@ -1,6 +1,6 @@
 using DG.Tweening;
 using LazyCoder.Core;
-using Sirenix.OdinInspector;
+using Alchemy.Inspector;
 using System;
 using UnityEngine;
 
@@ -18,11 +18,13 @@ namespace LazyCoder.Collect
 
         [SerializeField] protected Journey _journey;
 
-        [ShowIf("@_journey == Journey.Spawn")]
+        [ShowIf(nameof(IsSpawn))]
         [SerializeField] protected bool _spawnAtCenter;
 
-        [ShowIf("@_journey == Journey.Spawn")]
+        [ShowIf(nameof(IsSpawn))]
         [SerializeField] protected Vector3 _spawnOffset;
+
+        private bool IsSpawn => _journey == Journey.Spawn;
 
         public override string DisplayName => $"{base.DisplayName} ({_journey})";
 

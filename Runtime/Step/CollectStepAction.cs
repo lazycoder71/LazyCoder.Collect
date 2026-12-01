@@ -1,5 +1,5 @@
 using DG.Tweening;
-using Sirenix.OdinInspector;
+using Alchemy.Inspector;
 using UnityEngine;
 
 namespace LazyCoder.Collect
@@ -12,8 +12,8 @@ namespace LazyCoder.Collect
         private AddType _addType = AddType.Append;
 
         [SerializeField]
-        [HorizontalGroup("AddType"), LabelWidth(75), SuffixLabel("Second(s)", true)]
-        [ShowIf("@_addType == CollectStep.AddType.Insert"), MinValue(0)]
+        [HorizontalGroup("AddType"), LabelWidth(75), Tooltip("In seconds.")]
+        [ShowIf(nameof(IsInsert)), Min(0)]
         private float _insertTime = 0.0f;
 
         [SerializeField]
@@ -23,20 +23,23 @@ namespace LazyCoder.Collect
         protected Ease _ease = Ease.Linear;
 
         [SerializeField]
-        [InlineButton("@_isIndependentUpdate = true", Label = "Timescale Based", ShowIf = ("@_isIndependentUpdate == false"))]
-        [InlineButton("@_isIndependentUpdate = false", Label = "Independent Update", ShowIf = ("@_isIndependentUpdate == true"))]
         protected UpdateType _updateType = UpdateType.Normal;
 
-        [SerializeField, HideInInspector]
+        // Was toggled by Odin inline buttons next to Update Type; Alchemy has none, so it is a plain toggle.
+        [SerializeField, LabelText("Independent Update")]
         protected bool _isIndependentUpdate = false;
 
         [SerializeField]
-        [MinValue(0), HorizontalGroup("Loop")]
+        [Min(0), HorizontalGroup("Loop")]
         private int _loopTime = 0;
 
         [SerializeField]
-        [ShowIf("@_loopTime != 0"), HorizontalGroup("Loop"), LabelWidth(75)]
+        [ShowIf(nameof(IsLooping)), HorizontalGroup("Loop"), LabelWidth(75)]
         private LoopType _loopType = LoopType.Restart;
+
+        // Inspector conditions: Alchemy's ShowIf takes a member name, not an expression.
+        private bool IsInsert => _addType == AddType.Insert;
+        private bool IsLooping => _loopTime != 0;
 
         public override void Apply(CollectItem obj)
         {

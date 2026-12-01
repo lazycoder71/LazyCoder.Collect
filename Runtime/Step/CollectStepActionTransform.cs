@@ -1,4 +1,4 @@
-using Sirenix.OdinInspector;
+using Alchemy.Inspector;
 using UnityEngine;
 
 namespace LazyCoder.Collect
@@ -8,7 +8,7 @@ namespace LazyCoder.Collect
     {
         [SerializeField] protected bool ChangeStartValue;
         
-        [ShowIf("@ChangeStartValue")]
+        [ShowIf(nameof(ChangeStartValue))]
         [SerializeField] protected Vector3 ValueStart;
 
         [SerializeField] protected Vector3 Value;

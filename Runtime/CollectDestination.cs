@@ -1,5 +1,5 @@
 using LazyCoder.Core;
-using Sirenix.OdinInspector;
+using Alchemy.Inspector;
 using UnityEngine;
 
 namespace LazyCoder.Collect

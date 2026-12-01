@@ -1,4 +1,4 @@
-using Sirenix.OdinInspector;
+using Alchemy.Inspector;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -15,18 +15,16 @@ namespace LazyCoder.Collect
                  "This is used to calculate the delay of each item in the spawn step.")]
         [SerializeField] private float _spawnDuration = 0.5f;
 
-        [FoldoutGroup("SpawnSample", GroupName = "Spawn Sample (in pixel unit)", Expanded = false)]
+        [FoldoutGroup("Spawn Sample (in pixel unit)")]
         [SerializeField] private List<Vector3> _spawnSamplePositions;
 
-        [FoldoutGroup("SpawnSample")]
+        [FoldoutGroup("Spawn Sample (in pixel unit)")]
         [SerializeField] private int _spawnSampleCount = 10;
 
-        [FoldoutGroup("SpawnSample")]
+        [FoldoutGroup("Spawn Sample (in pixel unit)")]
         [SerializeField] private float _spawnSampleRadius = 100.0f;
 
         [Title("Step")]
-        [ListDrawerSettings(ShowIndexLabels = false, OnBeginListElementGUI = "BeginDrawListElement",
-            OnEndListElementGUI = "EndDrawListElement")]
         [SerializeReference] private CollectStep[] _steps = new CollectStep[0];
 
         public GameObject SpawnPrefab => _spawnPrefab;
@@ -37,8 +35,9 @@ namespace LazyCoder.Collect
 
 #if UNITY_EDITOR
 
-        [Button("Pure Random", Icon = SdfIconType.Dice3Fill), HorizontalGroup("SpawnSample/Random")]
-        private void RandomSpawnSamplePosition()
+        // Alchemy labels a button with its method name.
+        [Button, HorizontalGroup("Spawn Sample (in pixel unit)/Random")]
+        private void PureRandom()
         {
             _spawnSamplePositions = new List<Vector3>();
 
@@ -48,8 +47,8 @@ namespace LazyCoder.Collect
             }
         }
 
-        [Button("Halton Random", Icon = SdfIconType.Dice5Fill), HorizontalGroup("SpawnSample/Random")]
-        private void RandomSpawnSamplePositionHalton()
+        [Button, HorizontalGroup("Spawn Sample (in pixel unit)/Random")]
+        private void HaltonRandom()
         {
             _spawnSamplePositions = new List<Vector3>();
 
@@ -67,16 +66,6 @@ namespace LazyCoder.Collect
 
                 _spawnSamplePositions.Add(position);
             }
-        }
-
-        private void BeginDrawListElement(int index)
-        {
-            Sirenix.Utilities.Editor.SirenixEditorGUI.BeginBox(_steps[index].DisplayName);
-        }
-
-        private void EndDrawListElement(int index)
-        {
-            Sirenix.Utilities.Editor.SirenixEditorGUI.EndBox();
         }
 
 #endif
