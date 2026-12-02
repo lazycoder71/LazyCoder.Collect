@@ -2,7 +2,6 @@
     "name": "LazyCoder.Collect",
     "rootNamespace": "LazyCoder.Collect",
     "references": [
-        "Alchemy",
         "LazyCoder.Core",
         "LazyCoder.Pool",
         "Vertx.Debugging.Runtime",

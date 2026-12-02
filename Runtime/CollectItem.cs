@@ -1,7 +1,7 @@
 using DG.Tweening;
 using LazyCoder.Core;
 using LazyCoder.Pool;
-using Alchemy.Inspector;
+using LazyCoder.Inspector;
 using UnityEngine;
 using UnityEngine.Events;
 

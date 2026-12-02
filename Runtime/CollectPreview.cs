@@ -1,5 +1,5 @@
 using LazyCoder.Core;
-using Alchemy.Inspector;
+using LazyCoder.Inspector;
 using UnityEngine;
 
 # if LAZYCODER_DRAW_DEBUG

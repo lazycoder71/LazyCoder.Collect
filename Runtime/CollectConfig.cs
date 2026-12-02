@@ -1,4 +1,4 @@
-using Alchemy.Inspector;
+using LazyCoder.Inspector;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -35,7 +35,7 @@ namespace LazyCoder.Collect
 
 #if UNITY_EDITOR
 
-        // Alchemy labels a button with its method name.
+        // [Button] labels a button with its method name.
         [Button, HorizontalGroup("Spawn Sample (in pixel unit)/Random")]
         private void PureRandom()
         {

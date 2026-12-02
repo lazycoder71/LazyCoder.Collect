@@ -1,5 +1,5 @@
 using DG.Tweening;
-using Alchemy.Inspector;
+using LazyCoder.Inspector;
 using UnityEngine;
 
 namespace LazyCoder.Collect
@@ -25,7 +25,7 @@ namespace LazyCoder.Collect
         [SerializeField]
         protected UpdateType _updateType = UpdateType.Normal;
 
-        // Was toggled by Odin inline buttons next to Update Type; Alchemy has none, so it is a plain toggle.
+        // Was toggled by Odin inline buttons next to Update Type; kept as a plain toggle.
         [SerializeField, LabelText("Independent Update")]
         protected bool _isIndependentUpdate = false;
 
@@ -37,7 +37,7 @@ namespace LazyCoder.Collect
         [ShowIf(nameof(IsLooping)), HorizontalGroup("Loop"), LabelWidth(75)]
         private LoopType _loopType = LoopType.Restart;
 
-        // Inspector conditions: Alchemy's ShowIf takes a member name, not an expression.
+        // Inspector conditions: ShowIf takes a member name, not an expression.
         private bool IsInsert => _addType == AddType.Insert;
         private bool IsLooping => _loopTime != 0;
 
